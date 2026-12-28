@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Dos regalos para ti</title>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Fraunces:opsz,wght@9..144,400;9..144,800&display=swap" rel="stylesheet">
+<style>
+:root{--noche:#1c2547;--papel:#fbfaf6;--tinta:#242a3d;--lazo:#c8324f;--oro:#e8c46a}
+*{box-sizing:border-box;margin:0}
+body{background:var(--noche);color:var(--papel);font-family:Fraunces,Georgia,serif;line-height:1.5;padding:36px 16px}
+main{max-width:480px;margin:auto;text-align:center}
+h1{font-size:2rem;line-height:1.2;margin-bottom:28px}
+button{font:inherit;cursor:pointer;border:0;border-radius:6px}
+.regalo{width:100%;margin-bottom:24px;background:var(--lazo);color:var(--papel);padding:0 0 18px}
+.regalo i{display:block;height:90px;background:linear-gradient(90deg,transparent 45%,var(--oro) 45% 55%,transparent 55%)}
+.regalo b{display:block;font-size:1.3rem}
+.regalo:disabled{filter:saturate(.35) brightness(.8);cursor:default}
+.dentro{display:none;margin-bottom:36px}
+.dentro.abierta{display:block}
+.slide{display:flex;flex-direction:column;justify-content:center;gap:14px;width:100%;min-height:70vh;padding:28px 20px;background:var(--lazo);color:var(--papel);font-size:1.2rem}
+.slide strong{font-size:2.8rem;font-weight:800;line-height:1.1}
+.slide img{width:100%;max-height:42vh;object-fit:contain}
+.carta{background:var(--papel);color:var(--tinta);padding:20px;text-align:left;font:500 1.45rem/1.45 Caveat,cursive}
+.carta img{width:100%;margin-top:16px}
+.carta p{white-space:pre-line;margin-bottom:14px}
+.carta h2{margin:18px 0 8px}
+label{display:flex;gap:10px;margin:6px 0}
+
+[hidden]{display:none!important}
+body{background:radial-gradient(circle at 50% 0,#43286b,#141a3a 55%,#090c1f) fixed;overflow-x:hidden}
+#cielo{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
+h1{font-size:2.6rem;font-weight:800;background:linear-gradient(90deg,#e8c46a,#fff3c4,#ff7a9a,#e8c46a);background-size:300%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:brillo 6s linear infinite}
+@keyframes brillo{to{background-position:300%}}
+.regalo{position:relative;border-radius:18px;background:linear-gradient(140deg,#e83e63,#8f1d45);box-shadow:0 0 35px #e83e6388;transition:transform .2s;padding-top:18px}
+.regalo i{height:110px;margin-top:-18px;border-radius:18px 18px 0 0}
+.regalo i::after{content:"🎀";display:block;font:normal 4.5rem/110px serif}
+.regalo:not(:disabled){animation:latido 1.8s ease-in-out infinite}
+.regalo:not(:disabled):active{transform:scale(.95)}
+@keyframes latido{50%{transform:translateY(-8px) rotate(1deg);box-shadow:0 0 60px #e8c46acc}}
+.dentro.abierta{animation:entra .7s cubic-bezier(.2,1.4,.4,1)}
+@keyframes entra{from{opacity:0;transform:scale(.6)}}
+.slide{border-radius:24px;overflow:hidden;position:relative;transition:background .6s}
+.slide>*{animation:sube .7s cubic-bezier(.2,1.3,.4,1) backwards}
+.slide>:nth-child(2){animation-delay:.25s}.slide>:nth-child(3){animation-delay:.6s}.slide>:nth-child(4){animation-delay:.9s}
+@keyframes sube{from{opacity:0;transform:translateY(50px) scale(.7)}}
+.slide strong{font-size:clamp(2.6rem,13vw,4rem)}
+.slide img{border-radius:14px;rotate:-3deg}
+.carta{border-radius:18px;box-shadow:0 0 40px #e8c46a66}
+#barra{height:5px;margin-bottom:8px;background:#fff3;border-radius:5px}
+#barra div{height:100%;width:0;background:#e8c46a;border-radius:5px;transition:width .4s}
+iframe{border:0;width:100%;height:152px;margin-bottom:28px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}#cielo{display:none}}
+.full .slide{position:fixed;inset:0;height:100dvh;min-height:0;border-radius:0;z-index:3;overflow-y:auto;padding:48px 24px}
+.full #barra{position:fixed;top:calc(12px + env(safe-area-inset-top));left:14px;right:14px;z-index:4}
+#capsula{text-align:center;font-weight:700}
+.vale{display:block;width:100%;margin-bottom:10px;padding:12px;text-align:left;font:inherit;background:#fff3c4;color:var(--tinta);border:2px dashed var(--lazo)}
+.vale[aria-pressed=true]{text-decoration:line-through 3px var(--lazo);opacity:.5}
+.spoti{display:inline-block;margin-bottom:28px;padding:10px 22px;border-radius:30px;background:#1ed760;color:#000;font-weight:700;text-decoration:none}
+iframe{margin-bottom:8px}
+#musica iframe{margin-bottom:8px}#musica .spoti{margin:0}
+.full #musica{position:fixed;left:16px;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:4}
+</style>
+</head>
+<body>
+<canvas id="cielo" aria-hidden="true"></canvas>
+<main>
+<h1>Tengo dos regalos para ti</h1>
+<button class="regalo" id="b1"><i></i><b>El último regalo de 2026</b><span></span></button>
+<section class="dentro" id="r1">
+  <button class="slide" id="wrapped" aria-live="polite"></button>
+  <article class="carta" id="carta1" hidden>
+<p>Este año empezó de la mejor manera: el 11 de enero pasamos a ser novios oficial. Y desde ese día todo ha sido un poco más bonito.
+
+Gracias por este año. Por los ratos en tu casa, por las comidas juntos y por nuestra primera pijamada. Gracias hasta por quedarte dormida a media frase, porque significa que estás a gusto conmigo.
+
+Y qué decir de Malta, nuestro primer viaje y encima a otro país. Dormir y ducharnos juntos fue muy bonito.
+
+Gracias por quererme, por estar y por hacer que un día cualquiera tenga algo especial. Desde que estoy contigo siento que tengo un propósito, que he conseguido una meta en la vida. Tengo a la mejor novia del mundo apoyándome, animándome, alegrándome y dándomelo todo, porque tú eres así. Y lo valoro tanto... Eres la mejor, en serio. Te amo muchísimo.
+
+Este ha sido nuestro primer año, el primero de muchos.
+
+Te quiero muchísimo, Paulita ❤️</p>
+    <img src="foto1.jpg" alt="Nosotros en pijama">
+  </article>
+</section>
+
+<button class="regalo" id="b2"><i></i><b>El primer regalo de 2027</b><span></span></button>
+<section class="dentro" id="r2">
+  <article class="carta">
+    <p>Feliz año, mi amor.
+
+Quería que lo primero que leyeras en 2027 fuera esto: me hace muy feliz empezarlo contigo.</p>
+    <h2>Bingo de 2027</h2>
+    <div id="bingo"></div>
+    <h2>Vales</h2>
+    <p>Toca uno cuando lo gastes.</p>
+    <button class="vale">🎟️ Una cena donde tú elijas</button>
+    <button class="vale">🎟️ Una peli que elijas tú, sin quejas</button>
+    <button class="vale">🎟️ Un perdón instantáneo, sin preguntas</button>
+    <h2>Cápsula del tiempo</h2>
+    <p id="capsula"></p>
+  </article>
+</section>
+</main>
+<script>
+const PRUEBA = location.search.includes("prueba");
+const $ = id => document.getElementById(id);
+
+const SLIDES = [
+ `<span>Nuestro 2026</span><strong>Wrapped</strong><span>Toca para empezar</span>`,
+ `<span>El 31 de diciembre llevamos</span><strong>354 días</strong><span>de novios, desde el 11 de enero</span>`,
+ `<span>Lo que más nos ha molado últimamente</span><strong>Shipeo de la Pantera</strong>`,
+ `<span>Nuestro sitio más visitado</span><strong>Tu casa</strong>`,
+ `<span>La comida más repetida</span><strong>McDonald's</strong><span>Pero la mejor: Vesubio</span>`,
+ `<span>Premio a quedarse dormida a media conversación</span><strong>Tú</strong><span>Casi a diario. Sin rival.</span>`,
+ `<span>Nuestro primer viaje</span><strong>Malta ✈️</strong><span>Con todo el grupo, a otro país, y juntos</span>`,
+ `<span>El mejor momento</span><strong>La primera pijamada</strong><span>En mi casa, del 19 al 20</span><img src="foto2.jpg" alt="La pijamada">`,
+ `<span>Mención especial</span><img src="foto3.jpg" alt="Tú con la bata"><strong>Tú con mi bata</strong>`,
+ `<strong>Y ahora, tu carta</strong><span>Toca para leerla</span>`
+];
+let n = 0;
+$("wrapped").innerHTML = SLIDES[0];
+$("wrapped").onclick = () => {
+  if (++n < SLIDES.length) $("wrapped").innerHTML = SLIDES[n];
+  else { $("wrapped").hidden = true; $("carta1").hidden = false; }
+};
+
+["Celebrar nuestro primer aniversario (11 de enero)","Hacer un viaje juntos","Otra pijamada","Ver un amanecer","Pasar un día de playa juntos","Elegir nuestra canción"].forEach((p, i) => {
+  const l = document.createElement("label"), c = document.createElement("input");
+  c.type = "checkbox";
+  try { c.checked = localStorage.getItem("plan" + i) === "1"; } catch {}
+  c.onchange = () => { try { localStorage.setItem("plan" + i, c.checked ? "1" : "0"); } catch {} };
+  l.append(c, p); $("bingo").append(l);
+});
+
+function capsula(){
+  const s = Math.ceil((new Date("2027-12-31T00:00:00+01:00") - Date.now()) / 1000);
+  $("capsula").textContent = s <= 0
+    ? "Si estás leyendo esto, ya llevamos otro año. Volvería a elegirte."
+    : `🔒 Se abre en ${Math.floor(s/86400)} d ${Math.floor(s/3600)%24} h ${Math.floor(s/60)%60} min ${s%60} s`;
+}
+capsula(); setInterval(capsula, 1000);
+
+[["b1","r1","2026-12-31T00:00:00+01:00"],["b2","r2","2027-01-01T00:00:00+01:00"]].forEach(([b, r, fecha]) => {
+  const boton = $(b);
+  boton.onclick = () => $(r).classList.toggle("abierta");
+  function reloj() {
+    const falta = new Date(fecha) - Date.now(), s = Math.ceil(falta / 1000);
+    const listo = PRUEBA || falta <= 0;
+    boton.disabled = !listo;
+    boton.querySelector("span").textContent = listo ? "Toca para abrirlo" :
+      `Se abre en ${Math.floor(s/86400)} d ${Math.floor(s/3600)%24} h ${Math.floor(s/60)%60} min ${s%60} s`;
+  }
+  reloj(); setInterval(reloj, 1000);
+});
+
+// CANCIÓN: pega entre las comillas el enlace de Spotify
+const SPOTIFY = "https://open.spotify.com/track/2ixKi27ggMDke14Z5PXtv6";
+const id = (SPOTIFY.match(/track\/(\w+)/) || [])[1];
+if (id) document.querySelector("h1").insertAdjacentHTML("afterend",
+  `<iframe src="https://open.spotify.com/embed/track/${id}" allow="autoplay; encrypted-media" title="Nuestra canción"></iframe>`);
+
+const cv = $("cielo"), g = cv.getContext("2d");
+const medir = () => { cv.width = innerWidth; cv.height = innerHeight; };
+medir(); addEventListener("resize", medir);
+const estrellas = Array.from({length:70}, () => [Math.random(), Math.random(), Math.random()*6]);
+let confeti = [];
+const fiesta = () => { for (let i=0;i<120;i++) confeti.push({x:cv.width/2, y:cv.height*.6, vx:Math.random()*14-7, vy:-Math.random()*16-4, c:["#e8c46a","#ff7a9a","#7ee0c3","#fff"][i%4]}); };
+(function pintar(t){
+  g.clearRect(0,0,cv.width,cv.height);
+  g.fillStyle = "#fff";
+  estrellas.forEach(([x,y,f]) => { g.globalAlpha = .4+.4*Math.sin(t/600+f); g.fillRect(x*cv.width, y*cv.height, 2, 2); });
+  g.globalAlpha = 1;
+  confeti = confeti.filter(p => p.y < cv.height+20);
+  confeti.forEach(p => { p.x+=p.vx; p.y+=p.vy; p.vy+=.35; p.vx*=.98; g.fillStyle=p.c; g.fillRect(p.x,p.y,8,12); });
+  requestAnimationFrame(pintar);
+})(0);
+["b1","b2"].forEach(b => $(b).addEventListener("click", fiesta));
+
+const fondos = ["#c8324f","#0b6e99","#6a2fb5","#0f7c6c","#b4541a","#a3231f","#2b52b8","#8c2a72","#37474f","#c8324f"];
+$("wrapped").insertAdjacentHTML("beforebegin", '<div id="barra"><div></div></div>');
+function pantalla(){
+  $("wrapped").style.background = `linear-gradient(160deg, ${fondos[n]}, #141a3a)`;
+  document.querySelector("#barra div").style.width = (n+1)/SLIDES.length*100 + "%";
+  const s = $("wrapped").querySelector("strong");
+  if (s && s.textContent === "354 días") { let d=0; const t=setInterval(() => { d=Math.min(d+6,354); s.textContent=d+" días"; if(d===354) clearInterval(t); },25); }
+}
+pantalla();
+$("wrapped").addEventListener("click", () => { if (n < SLIDES.length) pantalla(); else { $("barra").hidden = true; fiesta(); } });
+$("wrapped").addEventListener("click", () => {
+  const dentro = n < SLIDES.length;
+  $("r1").classList.toggle("full", dentro);
+  document.body.style.overflow = dentro ? "hidden" : "";
+  if (!dentro) $("carta1").scrollIntoView({behavior:"smooth"});
+});
+document.querySelectorAll(".vale").forEach((v, i) => {
+  let usado = false;
+  try { usado = localStorage.getItem("vale" + i) === "1"; } catch {}
+  v.setAttribute("aria-pressed", usado);
+  v.onclick = () => {
+    usado = !usado;
+    v.setAttribute("aria-pressed", usado);
+    try { localStorage.setItem("vale" + i, usado ? "1" : "0"); } catch {}
+  };
+});
+if (id) document.querySelector("iframe").insertAdjacentHTML("afterend",
+  `<a class="spoti" href="${SPOTIFY}" target="_blank" rel="noopener">▶ Poner nuestra canción</a>`);
+const musica = document.createElement("div");
+musica.id = "musica"; musica.hidden = true;
+musica.append(...document.querySelectorAll("iframe, .spoti"));
+$("r1").append(musica);
+// Si subes un archivo cancion.m4a, suena solo al llegar a la pantalla de la música
+const audio = new Audio("cancion.m4a");
+audio.preload = "auto";
+audio.oncanplay = () => musica.replaceChildren();
+$("wrapped").addEventListener("click", () => {
+  if (n === 2) audio.play().catch(() => {});
+  musica.hidden = n !== 2;
+});
+$("b1").addEventListener("click", () => audio.pause());
+</script>
+</body>
+</html>
