@@ -214,9 +214,11 @@ $("r1").append(musica);
 // Si subes un archivo cancion.m4a, suena solo al llegar a la pantalla de la música
 const audio = new Audio("cancion.m4a");
 audio.preload = "auto";
-audio.oncanplay = () => musica.replaceChildren();
+audio.controls = true;
+audio.style.width = "100%";
+audio.oncanplay = audio.onplay = () => { if (!audio.isConnected) musica.replaceChildren(audio); };
 $("wrapped").addEventListener("click", () => {
-  if (n === 2) audio.play().catch(() => {});
+  if (n === 2) audio.play().catch(() => {}); else audio.pause();
   musica.hidden = n !== 2;
 });
 $("b1").addEventListener("click", () => audio.pause());
